@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LinguaLearn – Smart Multilingual Language Learning Platform</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1d2340;--paper:#f5f3ee;--card:#fff;--teal:#0e7c86;--sun:#f4b942;--plum:#5b3a8c;--line:#dcd8cf;--ok:#1f8a4c;--bad:#c23b3b;--r:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Source Sans 3',system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.55}
+h1,h2,h3,.brand{font-family:'Bricolage Grotesque',system-ui,sans-serif;line-height:1.1}
+header{position:sticky;top:0;z-index:5;background:var(--ink);color:#fff;display:flex;align-items:center;gap:1rem;padding:.6rem 1.2rem;flex-wrap:wrap}
+.brand{font-size:1.4rem;font-weight:800}.brand i{color:var(--sun);margin-right:.4rem}
+nav{display:flex;gap:.2rem;flex-wrap:wrap;margin-left:auto}
+nav button{background:none;border:0;color:#cfd3ea;padding:.5rem .8rem;border-radius:8px;font:inherit;cursor:pointer}
+nav button:hover{background:#2c3460}nav button.on{background:var(--sun);color:var(--ink);font-weight:600}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+main{max-width:1040px;margin:auto;padding:1.5rem 1.2rem 4rem}
+section{display:none}section.on{display:block}
+h2{font-size:2rem;margin-bottom:.3rem}.sub{color:#575c78;margin-bottom:1.2rem}
+.hero{background:var(--teal);color:#fff;border-radius:22px;padding:2.5rem 2rem;margin-bottom:1.5rem}
+.hero .big{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(3rem,11vw,6.5rem);line-height:1;min-height:1.1em}
+.hero p{max-width:46ch;margin:.8rem 0 1.3rem;font-size:1.15rem}
+.btn{background:var(--sun);color:var(--ink);border:0;border-radius:10px;padding:.65rem 1.2rem;font:600 1rem 'Source Sans 3';cursor:pointer}
+.btn:hover{filter:brightness(.95)}.btn.alt{background:var(--ink);color:#fff}.btn.ghost{background:#fff;border:1px solid var(--line)}
+.grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:1.1rem}
+.stat b{font:800 2rem 'Bricolage Grotesque'}.stat span{color:#575c78}
+.bar{height:12px;background:#e6e2d8;border-radius:99px;overflow:hidden;margin-top:.5rem}.bar i{display:block;height:100%;background:var(--teal);width:0;transition:width .5s}
+.lang{cursor:pointer;text-align:left;font:inherit;color:inherit;width:100%}
+.lang:hover,.lang.on{border-color:var(--teal);box-shadow:0 0 0 2px var(--teal)}
+.lang .n{font:800 2.2rem 'Bricolage Grotesque'}
+input,select{font:inherit;padding:.6rem .8rem;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+.row{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin-bottom:1rem}
+.phr{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.7rem 0;border-bottom:1px solid var(--line)}
+.phr:last-child{border:0}.phr b{font-size:1.25rem}.phr small{color:#575c78;display:block}
+.flash{min-height:180px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;cursor:pointer;background:var(--plum);color:#fff;border-radius:var(--r);padding:1.5rem;font:800 2.2rem 'Bricolage Grotesque'}
+.flash small{font:400 1rem 'Source Sans 3';opacity:.85;margin-top:.4rem}
+.opt{display:block;width:100%;text-align:left;margin:.4rem 0;padding:.7rem 1rem;background:#fff;border:1px solid var(--line);border-radius:10px;font:inherit;cursor:pointer;color:var(--ink)}
+.opt:hover{border-color:var(--teal)}.opt.ok{background:#dff3e7;border-color:var(--ok)}.opt.bad{background:#f8e0e0;border-color:var(--bad)}
+.msg{margin-top:.7rem;font-weight:600}.ok-t{color:var(--ok)}.bad-t{color:var(--bad)}
+.chat{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:1rem;min-height:220px;max-height:360px;overflow:auto;margin-bottom:.8rem}
+.b{padding:.55rem .85rem;border-radius:12px;margin:.4rem 0;max-width:85%;width:fit-content}
+.b.me{background:var(--teal);color:#fff;margin-left:auto}.b.ai{background:#ece8f6}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:var(--r);overflow:hidden}
+td,th{padding:.7rem 1rem;text-align:left;border-bottom:1px solid var(--line)}th{background:var(--ink);color:#fff}
+tr.me td{background:#fff3d4;font-weight:600}
+footer{text-align:center;color:#575c78;padding:1.5rem;font-size:.9rem}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><i class="fa-solid fa-language"></i>LinguaLearn</div>
+  <nav id="nav"></nav>
+</header>
+<main>
+
+<section id="home" class="on">
+  <div class="hero">
+    <div class="big" id="greet" aria-live="polite">Hello</div>
+    <p>Learn English, Spanish, French, German, Japanese, Korean, Hindi and Chinese in one place, with lessons, practice, quizzes and an AI tutor.</p>
+    <button class="btn" data-go="languages">Choose a language</button>
+  </div>
+  <div class="grid">
+    <div class="card"><h3>Lessons</h3><p>Short, structured lessons for beginners.</p></div>
+    <div class="card"><h3>Practice</h3><p>Flip flashcards and hear the pronunciation.</p></div>
+    <div class="card"><h3>Daily quiz and challenge</h3><p>Earn points and keep your day streak going.</p></div>
+    <div class="card"><h3>AI Language Tutor</h3><p>Type a word and get its translation in every language.</p></div>
+  </div>
+</section>
+
+<section id="dashboard">
+  <h2>Dashboard</h2><p class="sub" id="dsub"></p>
+  <div class="grid">
+    <div class="card stat"><b id="sLess">0</b><br><span>Lessons completed</span></div>
+    <div class="card stat"><b id="sWords">0</b><br><span>Words learned</span></div>
+    <div class="card stat"><b id="sStreak">0</b><br><span>Day streak</span></div>
+    <div class="card stat"><b id="sPts">0</b><br><span>Points</span></div>
+  </div>
+  <div class="card" style="margin-top:1rem"><b>Overall progress</b> <span id="pPct"></span>
+    <div class="bar"><i id="pBar"></i></div></div>
+</section>
+
+<section id="languages">
+  <h2>Languages</h2><p class="sub">Pick the language you want to learn.</p>
+  <div class="row"><input id="search" placeholder="Search languages" aria-label="Search languages"></div>
+  <div class="grid" id="langGrid"></div>
+</section>
+
+<section id="lessons">
+  <h2>Lessons</h2><p class="sub" id="lsub"></p>
+  <div id="lessonBox"></div>
+</section>
+
+<section id="practice">
+  <h2>Practice</h2><p class="sub">Tap the card to flip it.</p>
+  <div class="flash" id="flash" tabindex="0" role="button"></div>
+  <div class="row" style="margin-top:1rem">
+    <button class="btn ghost" id="prev">Previous</button>
+    <button class="btn ghost" id="next">Next</button>
+    <button class="btn alt" id="speak"><i class="fa-solid fa-volume-high"></i> Listen</button>
+  </div>
+</section>
+
+<section id="quiz">
+  <h2>Daily quiz</h2><p class="sub" id="qsub"></p>
+  <div class="card" id="quizBox"></div>
+</section>
+
+<section id="challenge">
+  <h2>Daily challenge</h2><p class="sub">Translate today's word. Correct answers earn 20 points.</p>
+  <div class="card" id="chBox"></div>
+</section>
+
+<section id="tutor">
+  <h2>AI language tutor</h2><p class="sub">Type an English word (hello, water, thank you) or a word in any course language.</p>
+  <div class="chat" id="chat"><div class="b ai">Hi! Ask me to translate a word and I will show it in your language and the others.</div></div>
+  <div class="row"><input id="tin" placeholder="Type a word or phrase" style="flex:1;min-width:200px" aria-label="Word to translate"><button class="btn" id="tgo">Ask tutor</button></div>
+</section>
+
+<section id="leaderboard">
+  <h2>Leaderboard</h2><p class="sub">Points from quizzes and challenges.</p>
+  <table><thead><tr><th>Rank</th><th>Learner</th><th>Points</th></tr></thead><tbody id="lb"></tbody></table>
+</section>
+
+<section id="profile">
+  <h2>Profile</h2>
+  <div class="card">
+    <div class="row"><label for="uname">Display name</label><input id="uname"><button class="btn" id="saveName">Save</button></div>
+    <p id="pInfo"></p>
+    <div class="row" style="margin-top:1rem"><button class="btn ghost" id="reset">Reset progress</button></div>
+  </div>
+</section>
+
+</main>
+<footer>LinguaLearn – Community Service Project, SPMVV Tirupati</footer>
+
+<script>
+// ---------- DATA ----------
+const BASE = ["Hello","Thank you","Goodbye","Good night","Please","Water","Yes","No"];
+const LANGS = {
+  en:{n:"English",nat:"Aa",tts:"en-US",w:["Hello, nice to meet you","Thank you very much","Goodbye, see you soon","Good night, sleep well","Please help me","A glass of water","Yes, of course","No, thank you"]},
+  es:{n:"Spanish",nat:"Es",tts:"es-ES",w:["Hola","Gracias","Adiós","Buenas noches","Por favor","Agua","Sí","No"]},
+  fr:{n:"French",nat:"Fr",tts:"fr-FR",w:["Bonjour","Merci","Au revoir","Bonne nuit","S'il vous plaît","Eau","Oui","Non"]},
+  de:{n:"German",nat:"De",tts:"de-DE",w:["Hallo","Danke","Auf Wiedersehen","Gute Nacht","Bitte","Wasser","Ja","Nein"]},
+  ja:{n:"Japanese",nat:"日本語",tts:"ja-JP",w:["こんにちは","ありがとう","さようなら","おやすみ","お願いします","水","はい","いいえ"],r:["konnichiwa","arigatō","sayōnara","oyasumi","onegai shimasu","mizu","hai","iie"]},
+  ko:{n:"Korean",nat:"한국어",tts:"ko-KR",w:["안녕하세요","감사합니다","안녕히 가세요","잘 자요","주세요","물","네","아니요"],r:["annyeonghaseyo","gamsahamnida","annyeonghi gaseyo","jal jayo","juseyo","mul","ne","aniyo"]},
+  hi:{n:"Hindi",nat:"हिन्दी",tts:"hi-IN",w:["नमस्ते","धन्यवाद","अलविदा","शुभ रात्रि","कृपया","पानी","हाँ","नहीं"],r:["namaste","dhanyavaad","alvida","shubh raatri","kripya","paani","haan","nahin"]},
+  zh:{n:"Chinese",nat:"中文",tts:"zh-CN",w:["你好","谢谢","再见","晚安","请","水","是","不"],r:["nǐ hǎo","xièxie","zàijiàn","wǎn'ān","qǐng","shuǐ","shì","bù"]}
+};
+const LESSONS=[{t:"Greetings",idx:[0,1,2,3]},{t:"Basics",idx:[4,5,6,7]}];
+const SEED=[["Aditi",980],["Rahul",860],["Meera",740],["Kiran",610],["Sana",500]];
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+
+// ---------- STATE (saved in browser) ----------
+let S={lang:"es",name:"You",pts:0,streak:0,last:"",done:{},words:{},chDone:""};
+try{const x=localStorage.getItem("lingualearn");if(x)S=Object.assign(S,JSON.parse(x));}catch(e){}
+const save=()=>{try{localStorage.setItem("lingualearn",JSON.stringify(S))}catch(e){}};
+const today=()=>new Date().toISOString().slice(0,10);
+function touchStreak(){const t=today();if(S.last===t)return;
+  const y=new Date(Date.now()-864e5).toISOString().slice(0,10);
+  S.streak=S.last===y?S.streak+1:1;S.last=t;save();}
+function addPts(n){S.pts+=n;touchStreak();save();refresh();}
+const L=()=>LANGS[S.lang];
+
+// ---------- NAVIGATION ----------
+const PAGES=["home","dashboard","languages","lessons","practice","quiz","challenge","tutor","leaderboard","profile"];
+$("#nav").innerHTML=PAGES.map(p=>`<button data-go="${p}">${p[0].toUpperCase()+p.slice(1)}</button>`).join("");
+function go(p){$$("section").forEach(s=>s.classList.toggle("on",s.id===p));
+  $$("nav button").forEach(b=>b.classList.toggle("on",b.dataset.go===p));
+  if(p==="quiz")newQuiz();if(p==="challenge")drawChallenge();if(p==="practice")drawFlash();
+  refresh();window.scrollTo(0,0);}
+document.addEventListener("click",e=>{const g=e.target.closest("[data-go]");if(g)go(g.dataset.go)});
+
+// ---------- HOME GREETING ----------
+let gi=0;const keys=Object.keys(LANGS);
+setInterval(()=>{gi=(gi+1)%keys.length;$("#greet").textContent=LANGS[keys[gi]].w[0].split(",")[0]},1800);
+
+// ---------- LANGUAGES ----------
+function drawLangs(){const q=$("#search").value.toLowerCase();
+  $("#langGrid").innerHTML=keys.filter(k=>LANGS[k].n.toLowerCase().includes(q)).map(k=>
+   `<button class="card lang ${k===S.lang?"on":""}" data-l="${k}"><div class="n">${LANGS[k].nat}</div><b>${LANGS[k].n}</b></button>`).join("")||"<p>No language found.</p>";}
+$("#search").addEventListener("input",drawLangs);
+$("#langGrid").addEventListener("click",e=>{const b=e.target.closest("[data-l]");if(!b)return;
+  S.lang=b.dataset.l;save();fi=0;flip=false;go("lessons");});
+
+// ---------- LESSONS ----------
+function drawLessons(){$("#lsub").textContent=`Learning ${L().n}. Finish each lesson to add its words to your count.`;
+  $("#lessonBox").innerHTML=LESSONS.map((ls,i)=>{
+    const done=(S.done[S.lang]||[]).includes(i);
+    return `<div class="card" style="margin-bottom:1rem"><h3>Lesson ${i+1}: ${ls.t}</h3>`+
+    ls.idx.map(j=>`<div class="phr"><div><b>${L().w[j]}</b><small>${BASE[j]}${L().r?" · "+L().r[j]:""}</small></div>
+      <button class="btn ghost" data-say="${j}" aria-label="Listen"><i class="fa-solid fa-volume-high"></i></button></div>`).join("")+
+    `<button class="btn ${done?"ghost":""}" data-done="${i}" ${done?"disabled":""}>${done?"Completed":"Complete lesson"}</button></div>`}).join("");}
+$("#lessonBox").addEventListener("click",e=>{
+  const s=e.target.closest("[data-say]");if(s)return speak(L().w[+s.dataset.say]);
+  const d=e.target.closest("[data-done]");if(!d)return;const i=+d.dataset.done;
+  (S.done[S.lang]=S.done[S.lang]||[]).push(i);
+  const ws=new Set(S.words[S.lang]||[]);LESSONS[i].idx.forEach(j=>ws.add(j));S.words[S.lang]=[...ws];
+  addPts(10);drawLessons();});
+function speak(t){try{const u=new SpeechSynthesisUtterance(t);u.lang=L().tts;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+
+// ---------- PRACTICE (flashcards) ----------
+let fi=0,flip=false;
+function drawFlash(){const f=$("#flash");
+  f.innerHTML=flip?`${L().w[fi]}<small>${L().r?L().r[fi]:"Say it out loud"}</small>`:`${BASE[fi]}<small>Tap to see it in ${L().n}</small>`;}
+$("#flash").addEventListener("click",()=>{flip=!flip;drawFlash()});
+$("#flash").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();flip=!flip;drawFlash()}});
+$("#next").onclick=()=>{fi=(fi+1)%8;flip=false;drawFlash()};
+$("#prev").onclick=()=>{fi=(fi+7)%8;flip=false;drawFlash()};
+$("#speak").onclick=()=>speak(L().w[fi]);
+
+// ---------- QUIZ ----------
+let Q=[],qi=0,qs=0;
+const shuffle=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+function newQuiz(){Q=shuffle([...Array(8).keys()]).slice(0,5);qi=0;qs=0;drawQ();}
+function drawQ(){const box=$("#quizBox");$("#qsub").textContent=`${L().n} · 5 questions`;
+  if(qi>=Q.length){box.innerHTML=`<h3>Score: ${qs} / ${Q.length}</h3><p>You earned ${qs*10} points.</p><button class="btn" id="again">Play again</button>`;
+    $("#again").onclick=newQuiz;return;}
+  const j=Q[qi],wrong=shuffle([...Array(8).keys()].filter(x=>x!==j)).slice(0,3),opts=shuffle([j,...wrong]);
+  box.innerHTML=`<p>Question ${qi+1} of 5</p><h3 style="margin:.4rem 0 .8rem">What is “${BASE[j]}” in ${L().n}?</h3>`+
+    opts.map(o=>`<button class="opt" data-o="${o}">${L().w[o]}</button>`).join("")+`<div class="msg" id="qm"></div>`;
+  box.onclick=e=>{const b=e.target.closest(".opt");if(!b||box.dataset.lock==qi)return;box.dataset.lock=qi;
+    const ok=+b.dataset.o===j;b.classList.add(ok?"ok":"bad");
+    if(!ok)$$(".opt").find(x=>+x.dataset.o===j).classList.add("ok");
+    $("#qm").innerHTML=ok?'<span class="ok-t">Correct!</span>':`<span class="bad-t">Not quite. The answer is ${L().w[j]}.</span>`;
+    if(ok){qs++;addPts(10)}
+    setTimeout(()=>{qi++;drawQ()},1200);};}
+
+// ---------- DAILY CHALLENGE ----------
+function drawChallenge(){const box=$("#chBox"),d=today(),j=[...d].reduce((a,c)=>a+c.charCodeAt(0),0)%8;
+  if(S.chDone===d){box.innerHTML="<h3>Challenge complete</h3><p>Come back tomorrow for a new word.</p>";return;}
+  box.innerHTML=`<h3 style="margin-bottom:.6rem">Type “${BASE[j]}” in ${L().n}</h3>
+   <div class="row"><input id="chIn" placeholder="Your answer" style="flex:1;min-width:200px"><button class="btn" id="chGo">Check</button></div><div class="msg" id="chM"></div>`;
+  $("#chGo").onclick=()=>{const a=$("#chIn").value.trim().toLowerCase(),t=L().w[j].toLowerCase(),r=L().r?L().r[j].toLowerCase():"";
+    if(a&&(a===t||a===r)){S.chDone=d;addPts(20);drawChallenge();}
+    else $("#chM").innerHTML=`<span class="bad-t">Not yet. Hint: starts with “${L().w[j][0]}”.</span>`;};}
+
+// ---------- AI TUTOR (rule-based demo; replace with an LLM API later) ----------
+function tutor(q){q=q.trim().toLowerCase();if(!q)return"Please type a word first.";
+  let j=BASE.findIndex(b=>b.toLowerCase()===q);
+  if(j<0)for(const k of keys){const i=LANGS[k].w.findIndex(w=>w.toLowerCase()===q);if(i>=0){j=i;break}}
+  if(j<0)return"I know these words: "+BASE.join(", ")+". Try one of them.";
+  return `<b>${BASE[j]}</b><br>`+keys.map(k=>`${LANGS[k].n}: ${LANGS[k].w[j]}${LANGS[k].r?" ("+LANGS[k].r[j]+")":""}`).join("<br>");}
+let hist=[];
+async function ask(){const v=$("#tin").value.trim();if(!v)return;
+  $("#chat").innerHTML+='<div class="b me"></div><div class="b ai" id="wait">Thinking…</div>';
+  $$("#chat .b.me").pop().textContent=v;$("#tin").value="";$("#chat").scrollTop=1e5;
+  let out;
+  try{
+    const r=await fetch("/api/tutor",{method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({message:v,language:L().n,history:hist})});
+    const d=await r.json();out=r.ok?d.reply:tutor(v);
+    if(r.ok){hist.push({role:"user",content:v},{role:"assistant",content:d.reply});hist=hist.slice(-12);}
+  }catch(e){out=tutor(v);} // offline fallback: built-in word list
+  const w=$("#wait");w.removeAttribute("id");w.textContent=out;$("#chat").scrollTop=1e5;}
+$("#tgo").onclick=ask;$("#tin").addEventListener("keydown",e=>{if(e.key==="Enter")ask()});
+
+// ---------- LEADERBOARD / PROFILE / DASHBOARD ----------
+function drawLB(){const rows=[...SEED,[S.name,S.pts]].sort((a,b)=>b[1]-a[1]);
+  $("#lb").innerHTML=rows.map((r,i)=>`<tr class="${r[0]===S.name&&r[1]===S.pts?"me":""}"><td>${i+1}</td><td>${r[0]}</td><td>${r[1]}</td></tr>`).join("");}
+$("#saveName").onclick=()=>{S.name=$("#uname").value.trim()||"You";save();refresh()};
+$("#reset").onclick=()=>{if(confirm("Reset all progress?")){S={lang:"es",name:"You",pts:0,streak:0,last:"",done:{},words:{},chDone:""};save();refresh();}};
+function refresh(){
+  const lessons=Object.values(S.done).reduce((a,b)=>a+b.length,0),words=Object.values(S.words).reduce((a,b)=>a+b.length,0);
+  const pct=Math.round(lessons/(LESSONS.length*keys.length)*100);
+  $("#sLess").textContent=lessons;$("#sWords").textContent=words;$("#sStreak").textContent=S.streak;$("#sPts").textContent=S.pts;
+  $("#pPct").textContent=pct+"%";$("#pBar").style.width=pct+"%";$("#dsub").textContent=`Current language: ${L().n}`;
+  $("#uname").value=S.name;$("#pInfo").textContent=`${S.name} · ${S.pts} points · learning ${L().n}`;
+  drawLangs();drawLessons();drawLB();}
+go("home");
+</script>
+</body>
+</html>
