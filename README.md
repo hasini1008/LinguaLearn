@@ -16,4 +16,11 @@ HTML5, CSS3, JavaScript, Node.js, Express.js
 3. npm start
 4. Open http://localhost:3000
 
-Author: Hasini Muddisetty (2471034). 
+👥 Team Members
+
+This project was developed collaboratively by:
+
+1. Hasini Muddisetty 
+2. Vanjre Jyothi
+3. Nunsavath Kalpana Bai
+4. Bheemanapalli Jahnavi
