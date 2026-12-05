@@ -24,3 +24,5 @@ This project was developed collaboratively by:
 2. Vanjre Jyothi
 3. Nunsavath Kalpana Bai
 4. Bheemanapalli Jahnavi
+
+ 🌐 Live demo: https://lingualearn-zkn4.onrender.com
