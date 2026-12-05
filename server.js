@@ -5,6 +5,7 @@ const cors = require("cors");
 const path = require("path");
 
 const app = express();
+app.set("trust proxy", 1);
 const PORT = process.env.PORT || 3000;
 const MODEL = process.env.MODEL || "claude-sonnet-5-5";
 const API_KEY = process.env.ANTHROPIC_API_KEY;
